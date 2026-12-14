@@ -163,9 +163,34 @@ public class PetriDish {
         return oldCount - newCount;
     }
 
+    // Prints the current state of the dish
+    public void printReport() {
+        System.out.println(
+            "--- " + label
+            + " | tick " + tickNumber
+            + " | " + countAlive() + " alive"
+            + " / " + count
+            + " in dish (capacity " + getCapacity() + ") ---"
+        );
 
+        for (int i = 0; i < count; i++) {
+            System.out.println(slots[i]);
+        }
+    }
 
+    // Returns a short summary of the dish
+    public String toString() {
+        return String.format(
+            "%s: %d/%d microbes, %d alive, avg energy %.1f",
+            label,
+            count,
+            getCapacity(),
+            countAlive(),
+            averageEnergy()
+        );
+    }
 
+    
 
 
 
