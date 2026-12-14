@@ -87,4 +87,82 @@ public class Microbe {
 
         return false;
     }
+
+    // Increases the microbe's energy
+    public boolean eat(int food) {
+        if (!alive || food <= 0) {
+            return false;
+        }
+
+        if (food >= 100 - energy) {
+            energy = 100;
+        } else {
+            energy += food;
+        }
+
+        return true;
+    }
+
+    // Calculates energy consumption
+    public int metabolism() {
+        return (int) Math.ceil(size * 3);
+    }
+
+    // Updates the microbe for one tick
+    public void live() {
+        if (!alive) {
+            return;
+        }
+
+        energy -= metabolism();
+
+        if (energy <= 0) {
+            energy = 0;
+            alive = false;
+        }
+    }
+
+    // Checks if the microbe can reproduce
+    public boolean canDivide() {
+        return alive && energy >= 80;
+    }
+
+    // Creates a daughter microbe
+    public Microbe divide() {
+        if (!canDivide()) {
+            return null;
+        }
+
+        energy = energy / 2;
+
+        Microbe daughter = new Microbe(
+            name + "-g" + (generation + 1),
+            species,
+            energy,
+            size
+        );
+
+        daughter.generation = generation + 1;
+
+        return daughter;
+    }
+
+    // Returns information about the microbe
+    public String toString() {
+        String status;
+
+        if (alive) {
+            status = "alive";
+        } else {
+            status = "dead";
+        }
+
+        return name + " | " + species
+                + " | gen " + generation
+                + " | energy " + energy
+                + " | size " + size
+                + " | " + status;
+    }
+
+
 }
