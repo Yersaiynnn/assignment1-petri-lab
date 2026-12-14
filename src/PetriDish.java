@@ -68,7 +68,116 @@ public class PetriDish {
             slots[i].eat(portion);
         }
     }
-    
+
+    // Advances the simulation by one tick
+    public int tick() {
+        tickNumber++;
+
+        int before = count;
+        int added = 0;
+
+        for (int i = 0; i < before; i++) {
+            slots[i].live();
+        }
+
+        for (int i = 0; i < before; i++) {
+            Microbe daughter = slots[i].divide();
+
+            if (daughter != null) {
+                if (add(daughter)) {
+                    added++;
+                }
+            }
+        }
+
+        return added;
+    }
+
+    // Counts living microbes
+    public int countAlive() {
+        int aliveCount = 0;
+
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                aliveCount++;
+            }
+        }
+
+        return aliveCount;
+    }
+
+    // Finds the strongest living microbe
+    public Microbe strongest() {
+        Microbe best = null;
+
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                if (best == null ||
+                    slots[i].getEnergy() > best.getEnergy()) {
+
+                    best = slots[i];
+                }
+            }
+        }
+
+        return best;
+    }
+
+    // Calculates average energy
+    public double averageEnergy() {
+        int totalEnergy = 0;
+        int aliveCount = 0;
+
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                totalEnergy += slots[i].getEnergy();
+                aliveCount++;
+            }
+        }
+
+        if (aliveCount == 0) {
+            return 0.0;
+        }
+
+        return (double) totalEnergy / aliveCount;
+    }
+
+    // Removes dead microbes
+    public int removeDead() {
+        int oldCount = count;
+        int newCount = 0;
+
+        for (int i = 0; i < oldCount; i++) {
+            if (slots[i].isAlive()) {
+                slots[newCount] = slots[i];
+                newCount++;
+            }
+        }
+
+        for (int i = newCount; i < oldCount; i++) {
+            slots[i] = null;
+        }
+
+        count = newCount;
+
+        return oldCount - newCount;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 }
